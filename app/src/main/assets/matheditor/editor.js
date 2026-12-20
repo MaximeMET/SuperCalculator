@@ -521,7 +521,7 @@
     }
   );
 
-  /** 排列 / 组合：A 或 C，上标是总数、下标是取几个。 */
+  /** 排列 / 组合：下标是总数，上标是取几个。 */
   [
     { name: 'ap', letter: 'A', fn: 'ArrangementPermutations' },
     { name: 'cp', letter: 'C', fn: 'CombinationPermutations' },
@@ -530,7 +530,7 @@
       spec.name,
       '\\' + spec.name,
       '<span class="mq-non-leaf"><big>' + spec.letter + '</big>' +
-        '<span class="mq-supsub mq-non-leaf mq-limit"><span class="mq-sup">&1</span>' +
+        '<span class="mq-supsub mq-non-leaf"><span class="mq-sup">&1</span>' +
         '<span class="mq-sub">&0</span>' +
         '<span style="display:inline-block;width:0">&#8203;</span></span></span>',
       {
@@ -539,8 +539,16 @@
           return spec.letter + '_{' + b[0].latex() + '}^{' + b[1].latex() + '}';
         },
         symja: function (b) {
-          // 原版实测：引擎里第一个参数是上标（总数），第二个是下标
-          return spec.fn + '(' + b[1].symja() + ',' + b[0].symja() + ')';
+          var n = b[0].symja();
+          var m = b[1].symja();
+          if (!n || !m) return spec.fn + '(' + m + ',' + n + ')';
+
+          var numerator = 'Factorial(' + n + ')';
+          var remainder = 'Factorial(' + n + '-' + m + ')';
+          if (spec.letter === 'C') {
+            return '(' + numerator + '/(Factorial(' + m + ')*' + remainder + '))';
+          }
+          return '(' + numerator + '/' + remainder + ')';
         },
       }
     );

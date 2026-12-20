@@ -28,10 +28,10 @@ android {
         applicationId = "io.github.maximemet.supercalc"
         minSdk = 21
         targetSdk = 35
-        // 发版号高于本机已安装的测试包 48，确保可直接覆盖安装。
-        // 发版后本地测试包从 50 接着递增。
-        versionCode = 49
-        versionName = "0.1.3"
+        // 发版号高于上一正式版 49，确保可直接覆盖安装。
+        // 发版后本地测试包从 51 接着递增。
+        versionCode = 50
+        versionName = "0.1.4"
     }
 
     signingConfigs {

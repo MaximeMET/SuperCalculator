@@ -1,10 +1,10 @@
 {
   "app": {
-    "versionCode": 49,
-    "versionName": "0.1.3",
+    "versionCode": 50,
+    "versionName": "0.1.4",
     "url": "https://github.com/MaximeMET/SuperCalculator/releases/latest",
-    "apkUrl": "https://github.com/MaximeMET/SuperCalculator/releases/download/v0.1.3/SuperCalculator-0.1.3.apk",
-    "notes": "全新矢量应用图标；长算式输入行自动跟随光标，手动横向拖动后保持当前位置；结果行拖动后自动回到左侧。详见 Release 说明。"
+    "apkUrl": "https://github.com/MaximeMET/SuperCalculator/releases/download/v0.1.4/SuperCalculator-0.1.4.apk",
+    "notes": "修复组合数与排列数无法计算；调整 A/C 组合与排列记号的上下标对齐。详见 Release 说明。"
   },
   "rules": {
     "version": 3,
